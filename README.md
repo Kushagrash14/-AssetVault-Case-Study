@@ -1,18 +1,20 @@
 # AssetVault
 
-AssetVault is a full-stack asset management system I built for tracking company assets, employee assignments, inventory records, missing items, QR scans, and PDF asset reports.
+AssetVault is a full-stack asset management system I built to make office asset tracking cleaner and more reliable. It handles asset records, employee assignments, inventory, missing items, QR-based lookup, and PDF asset reports from one workflow.
 
-The production source code is private because the project contains internal workflow details, authentication logic, deployment configuration, and database integration code.
+The production codebase is private because it includes authentication logic, deployment configuration, database integration details, and internal workflow rules.
 
-## Overview
+## Problem
 
-The app is designed for an office asset workflow where IT teams need to keep track of laptops, desktops, accessories, assigned employees, stock items, and audit records from one place.
+IT asset records often end up spread across sheets, manual notes, and informal updates. That makes it hard to know which employee has which asset, what is available in stock, which items are missing, and whether the data is audit-ready.
+
+AssetVault was built to bring those records into a single controlled flow.
 
 ## Features
 
 - Secure OTP login
 - Role-based user access
-- Asset add, update, delete, search, and filtering
+- Asset creation, editing, search, filtering, and deletion controls
 - Employee assignment and history tracking
 - Inventory and stock management
 - Missing item reporting and recovery tracking
@@ -21,28 +23,34 @@ The app is designed for an office asset workflow where IT teams need to keep tra
 - Google Sheets and Google Apps Script integration
 - Cloud deployment and local office server support
 
+## My Work
+
+I worked across the full stack:
+
+- Built the React screens, forms, tables, filters, and user flows
+- Created Express API routes for assets, users, settings, employees, inventory, and missing records
+- Connected the backend with Google Sheets through Google Apps Script
+- Implemented OTP-based login and user authorization
+- Added QR and PDF flows for asset records
+- Debugged deployment, environment variable, JSON response, and serverless routing issues
+- Added support for running the same app on a local office server
+
 ## Tech Stack
 
 React, TypeScript, Vite, Express.js, Node.js, Google Apps Script, Google Sheets, Vercel
 
-## System Flow
+## System Design
 
 ```text
 React frontend -> Express API -> Google Apps Script -> Google Sheets
 ```
 
-## Work Done
+The frontend talks to an Express API. The API validates requests, handles application logic, and forwards database operations to a Google Apps Script web app. Apps Script reads and writes to Google Sheets, which acts as the operational database.
 
-- Built the frontend screens and form workflows
-- Built API routes for assets, users, settings, employees, inventory, and missing records
-- Connected the app with Google Sheets through Apps Script
-- Implemented OTP-based login
-- Added QR and PDF flows for asset records
-- Fixed deployment, environment, and serverless API issues
-- Added support for running the same app on a local office server
+## Notes
+
+This public repository is only a project overview. No source code, credentials, spreadsheet IDs, Apps Script URLs, user emails, or production data are included here.
 
 ## Why The Code Is Private
 
-This repository is public only as a project overview. The actual source code is private to avoid exposing business logic, credentials, spreadsheet structure, Apps Script endpoints, and production data.
-
-Code walkthrough available on request.
+The private repository contains production-specific logic and configuration. I can share a walkthrough of the architecture, selected implementation details, and development decisions on request.
