@@ -1,96 +1,48 @@
-# AssetVault - Asset Management System Case Study
+# AssetVault
 
-AssetVault is a full-stack asset management system built for tracking company assets, employee assignments, inventory, missing components, QR-based lookup, and PDF asset records.
+AssetVault is a full-stack asset management system I built for tracking company assets, employee assignments, inventory records, missing items, QR scans, and PDF asset reports.
 
-> Source code is private due to security, production data, and internal workflow concerns. A demo or code walkthrough is available on request.
+The production source code is private because the project contains internal workflow details, authentication logic, deployment configuration, and database integration code.
 
-## What This Project Solves
+## Overview
 
-Many organizations track laptops, desktops, accessories, inventory, and assignments manually across spreadsheets. This creates problems such as duplicate records, unclear ownership, missing components, and slow asset audits.
+The app is designed for an office asset workflow where IT teams need to keep track of laptops, desktops, accessories, assigned employees, stock items, and audit records from one place.
 
-AssetVault centralizes asset records, employee assignments, inventory status, QR lookup, and audit-friendly documentation in one workflow.
+## Features
 
-## Key Features
-
-- OTP-based secure login
-- Role-based access for admins and users
-- Asset creation, update, delete, and filtering
-- Employee assignment tracking
-- Inventory and stock tracking
+- Secure OTP login
+- Role-based user access
+- Asset add, update, delete, search, and filtering
+- Employee assignment and history tracking
+- Inventory and stock management
 - Missing item reporting and recovery tracking
-- QR code generation for asset lookup
-- PDF generation for asset records
-- Google Sheets based database integration
-- Google Apps Script backend bridge
-- Local server and cloud deployment support
+- QR-based asset lookup
+- PDF asset record generation
+- Google Sheets and Google Apps Script integration
+- Cloud deployment and local office server support
 
 ## Tech Stack
 
-- React
-- TypeScript
-- Vite
-- Express.js
-- Google Apps Script
-- Google Sheets
-- Vercel
-- Node.js
+React, TypeScript, Vite, Express.js, Node.js, Google Apps Script, Google Sheets, Vercel
 
-## Architecture
+## System Flow
 
 ```text
-User Browser
-    |
-    | React UI
-    v
-Express API Server
-    |
-    | Secure API calls
-    v
-Google Apps Script Web App
-    |
-    | Read / write
-    v
-Google Sheets Database
+React frontend -> Express API -> Google Apps Script -> Google Sheets
 ```
 
-## My Role
+## Work Done
 
-I worked on the end-to-end product flow:
+- Built the frontend screens and form workflows
+- Built API routes for assets, users, settings, employees, inventory, and missing records
+- Connected the app with Google Sheets through Apps Script
+- Implemented OTP-based login
+- Added QR and PDF flows for asset records
+- Fixed deployment, environment, and serverless API issues
+- Added support for running the same app on a local office server
 
-- Frontend dashboard and forms
-- Backend API routes
-- Google Sheets sync
-- OTP login flow
-- QR and PDF workflow
-- Vercel deployment setup
-- Local server setup
-- Debugging deployment and API errors
+## Why The Code Is Private
 
-## Engineering Highlights
+This repository is public only as a project overview. The actual source code is private to avoid exposing business logic, credentials, spreadsheet structure, Apps Script endpoints, and production data.
 
-- Built a single app flow where frontend and backend can run from one local server.
-- Added Sheet-backed data sync for assets, users, settings, employees, inventory, missing items, and damaged items.
-- Improved serverless behavior for cold starts and production deployments.
-- Added safer JSON/error handling for login and API calls.
-- Kept environment secrets out of the repository.
-
-## Security Notes
-
-The production source code is intentionally private because it can include:
-
-- Internal workflow details
-- Authentication logic
-- Google Apps Script integration logic
-- Spreadsheet/database structure
-- Deployment configuration
-- Environment variable requirements
-
-No secrets, private URLs, user emails, or production data are included in this public case study.
-
-## Demo
-
-A live demo, screenshots, or code walkthrough can be shared on request after sensitive data is removed.
-
-## Repository Status
-
-This repository is a public case study. It is designed to explain the project professionally without exposing private production code.
+Code walkthrough available on request.
